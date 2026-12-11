@@ -29,7 +29,6 @@ class MainActivity : AppCompatActivity() {
         }
 
         sp = getSharedPreferences("data_sp", MODE_PRIVATE)
-        hitungRingkasan()
 
         binding.btnKategori.setOnClickListener {
             val intent = Intent(this, KategoriActivity::class.java)
@@ -47,6 +46,11 @@ class MainActivity : AppCompatActivity() {
             intent.putExtra("jenis","Pengeluaran")
             startActivity(intent)
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        hitungRingkasan()
     }
 
     private fun ambilData(key: String): ArrayList<dcTransaksi>{
