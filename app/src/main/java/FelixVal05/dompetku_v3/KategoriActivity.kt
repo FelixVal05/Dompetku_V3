@@ -1,17 +1,22 @@
 package FelixVal05.dompetku_v3
 
 import FelixVal05.dompetku_v3.databinding.ActivityKategoriBinding
+import android.content.SharedPreferences
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.edit
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.google.gson.Gson
+import com.google.gson.reflect.TypeToken
 
 class KategoriActivity : AppCompatActivity() {
     private lateinit var binding: ActivityKategoriBinding
     private var _arKategori = ArrayList<dcKategori>()
+    lateinit var sp: SharedPreferences
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -26,6 +31,16 @@ class KategoriActivity : AppCompatActivity() {
             insets
         }
 
+        sp = getSharedPreferences("data_sp",MODE_PRIVATE)
+
+        val gson = Gson()
+        val isiSP = sp.getString("spKategori",null)
+        val type = object  : TypeToken<ArrayList<dcKategori>>() {}.type
+        if (isiSP != null){
+            _arKategori = gson.fromJson(isiSP,type)
+        }
+        tampilkanData()
+
         binding.btnSimpanKategori.setOnClickListener {
             val nama = binding.etNamaKategori.text.toString()
             var jenis = "Pemasukan"
@@ -39,6 +54,7 @@ class KategoriActivity : AppCompatActivity() {
             else{
                 _arKategori.add(dcKategori(nama,jenis))
                 Toast.makeText(this,"$nama berhasil ditambahkan", Toast.LENGTH_SHORT).show()
+                simpanKeSP()
                 tampilkanData()
                 resetForm()
             }
@@ -55,5 +71,13 @@ class KategoriActivity : AppCompatActivity() {
     private fun resetForm(){
         binding.etNamaKategori.setText("")
         binding.rbPemasukan.isChecked = true
+    }
+
+    private fun simpanKeSP(){
+        val gson = Gson()
+        val json = gson.toJson(_arKategori)
+        sp.edit {
+            putString("spKategori",json)
+        }
     }
 }
