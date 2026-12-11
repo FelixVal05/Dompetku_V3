@@ -2,14 +2,18 @@ package FelixVal05.dompetku_v3
 
 import FelixVal05.dompetku_v3.databinding.ActivityMainBinding
 import android.content.Intent
+import android.content.SharedPreferences
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.google.gson.Gson
+import com.google.gson.reflect.TypeToken
 
 class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
+    lateinit var sp: SharedPreferences
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -23,6 +27,9 @@ class MainActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+
+        sp = getSharedPreferences("data_sp", MODE_PRIVATE)
+        hitungRingkasan()
 
         binding.btnKategori.setOnClickListener {
             val intent = Intent(this, KategoriActivity::class.java)
@@ -40,5 +47,37 @@ class MainActivity : AppCompatActivity() {
             intent.putExtra("jenis","Pengeluaran")
             startActivity(intent)
         }
+    }
+
+    private fun ambilData(key: String): ArrayList<dcTransaksi>{
+        val gson = Gson()
+        val isiSP = sp.getString(key, null)
+        val type = object : TypeToken<ArrayList<dcTransaksi>>() {}.type
+        var hasil = ArrayList<dcTransaksi>()
+        if (isiSP != null) {
+            hasil = gson.fromJson(isiSP, type)
+        }
+        return hasil
+    }
+
+    private fun hitungRingkasan(){
+        val arPemasukan = ambilData("spPemasukan")
+        val arPengeluaran = ambilData("spPengeluaran")
+
+        var totalPemasukan = 0
+        for (t in arPemasukan){
+            totalPemasukan += t.jumlah
+        }
+
+        var totalPengeluaran = 0
+        for (t in arPengeluaran){
+            totalPengeluaran += t.jumlah
+        }
+
+        val saldo = totalPemasukan - totalPengeluaran
+
+        binding.tvTotalPemasukan.text = "Total Pemasukan : Rp $totalPemasukan"
+        binding.tvTotalPengeluaran.text = "Total Pengeluaran : Rp $totalPengeluaran"
+        binding.tvSaldo.text = "Saldo : Rp $saldo"
     }
 }

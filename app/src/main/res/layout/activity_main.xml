@@ -18,6 +18,34 @@
         android:textStyle="bold">
     </TextView>
 
+    <TextView
+        android:id="@+id/tvTotalPemasukan"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="Total Pemasukan : Rp 0"
+        android:textSize="16sp">
+    </TextView>
+
+    <TextView
+        android:id="@+id/tvTotalPengeluaran"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="Total Pengeluaran : Rp 0"
+        android:textSize="16sp">
+    </TextView>
+
+    <TextView
+        android:id="@+id/tvSaldo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="Saldo : Rp 0"
+        android:textSize="20sp"
+        android:textStyle="bold">
+    </TextView>
+
     <Button
         android:id="@+id/btnKategori"
         android:layout_width="match_parent"
