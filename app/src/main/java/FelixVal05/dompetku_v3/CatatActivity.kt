@@ -73,6 +73,9 @@ class CatatActivity : AppCompatActivity() {
         if (isiTrans != null) {
             _arTransaksi = gson.fromJson(isiTrans, typeTrans)
         }
+        for (t in _arTransaksi){
+            t.jenis = jenis
+        }
         tampilkanData()
         hitungTotal()
 
@@ -93,7 +96,7 @@ class CatatActivity : AppCompatActivity() {
             }
             else {
                 val kategori = binding.spKategori.selectedItem.toString()
-                val trans = dcTransaksi(tanggal, kategori, jumlah.toInt(), keterangan)
+                val trans = dcTransaksi(tanggal, kategori, jumlah.toInt(), keterangan, jenis)
 
                 if (posisiEdit == -1) {
                     _arTransaksi.add(trans)

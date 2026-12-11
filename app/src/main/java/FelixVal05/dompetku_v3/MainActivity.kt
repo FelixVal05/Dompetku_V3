@@ -46,6 +46,11 @@ class MainActivity : AppCompatActivity() {
             intent.putExtra("jenis","Pengeluaran")
             startActivity(intent)
         }
+
+        binding.btnTransaksi.setOnClickListener {
+            val intent = Intent(this, TransaksiActivity::class.java)
+            startActivity(intent)
+        }
     }
 
     override fun onResume() {

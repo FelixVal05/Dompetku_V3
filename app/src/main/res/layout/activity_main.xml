@@ -69,4 +69,12 @@
         android:layout_marginTop="16dp"
         android:text="Catat Pengeluaran">
     </Button>
+
+    <Button
+        android:id="@+id/btnTransaksi"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="Daftar Transaksi">
+    </Button>
 </LinearLayout>
