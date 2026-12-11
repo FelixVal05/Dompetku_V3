@@ -26,6 +26,7 @@ class CatatActivity : AppCompatActivity() {
     lateinit var sp: SharedPreferences
     private var _arKategori = ArrayList<dcKategori>()
     private var listKategori = ArrayList<String>()
+    private var posisiEdit = -1
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -92,15 +93,26 @@ class CatatActivity : AppCompatActivity() {
             }
             else {
                 val kategori = binding.spKategori.selectedItem.toString()
+                val trans = dcTransaksi(tanggal, kategori, jumlah.toInt(), keterangan)
 
-                _arTransaksi.add(dcTransaksi(tanggal, kategori, jumlah.toInt(), keterangan))
-                Toast.makeText(this, "$jenis berhasil dicatat", Toast.LENGTH_SHORT).show()
+                if (posisiEdit == -1) {
+                    _arTransaksi.add(trans)
+                    Toast.makeText(this, "$jenis berhasil dicatat", Toast.LENGTH_SHORT).show()
+                }
+                else {
+                    _arTransaksi[posisiEdit] = trans
+                    Toast.makeText(this, "$jenis berhasil diupdate", Toast.LENGTH_SHORT).show()
+                }
 
                 simpanKeSP()
                 tampilkanData()
                 hitungTotal()
                 resetForm()
             }
+        }
+
+        binding.btnBatal.setOnClickListener {
+            resetForm()
         }
 
 
@@ -121,11 +133,27 @@ class CatatActivity : AppCompatActivity() {
                         simpanKeSP()
                         adapterTrans.notifyItemRemoved(pos)
                         adapterTrans.notifyItemRangeChanged(pos, _arTransaksi.size - pos)
-                        hitungTotal()       // ← bedanya sama Kategori: total dihitung ulang
+                        hitungTotal()
                         Toast.makeText(this@CatatActivity, "Data dihapus", Toast.LENGTH_SHORT).show()
                     }
                     .setNegativeButton("Batal", null)
                     .show()
+            }
+
+            override fun onItemClicked(pos: Int) {
+                posisiEdit = pos
+                val item = _arTransaksi[pos]
+
+                binding.etTanggal.setText(item.tanggal)
+                binding.etJumlah.setText(item.jumlah.toString())
+                binding.etKeterangan.setText(item.keterangan)
+
+                val idx = listKategori.indexOf(item.kategori)
+                if (idx >= 0) {
+                    binding.spKategori.setSelection(idx)
+                }
+
+                binding.btnSimpan.text = "Update"
             }
         })
         binding.rvTransaksi.adapter = adapterTrans
@@ -166,5 +194,7 @@ class CatatActivity : AppCompatActivity() {
         if (listKategori.isNotEmpty()) {
             binding.spKategori.setSelection(0)
         }
+        binding.btnSimpan.text = "Simpan"
+        posisiEdit = -1
     }
 }
