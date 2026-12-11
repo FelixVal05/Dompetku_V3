@@ -8,6 +8,7 @@ import android.widget.ArrayAdapter
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.edit
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -65,14 +66,43 @@ class CatatActivity : AppCompatActivity() {
             Toast.makeText(this, "Belum ada kategori $jenis, tambahkan dulu di menu Kategori", Toast.LENGTH_LONG).show()
         }
 
+        val isiTrans = sp.getString("sp$jenis",null)
+        val typeTrans = object : TypeToken<ArrayList<dcTransaksi>>() {}.type
+        if (isiTrans != null) {
+            _arTransaksi = gson.fromJson(isiTrans, typeTrans)
+        }
+        tampilkanData()
+        hitungTotal()
+
         binding.etTanggal.setOnClickListener {
             pilihTanggal()
         }
 
-        _arTransaksi.add(dcTransaksi("1/12/2026", "Gaji", 3000000, "Gaji bulanan"))
-        _arTransaksi.add(dcTransaksi("5/12/2026", "Makan", 25000, "Nasi goreng"))
+        binding.btnSimpan.setOnClickListener {
+            val tanggal = binding.etTanggal.text.toString()
+            val jumlah = binding.etJumlah.text.toString()
+            val keterangan = binding.etKeterangan.text.toString()
 
-        tampilkanData()
+            if (listKategori.isEmpty()) {
+                Toast.makeText(this, "Tambahkan kategori $jenis dulu", Toast.LENGTH_SHORT).show()
+            }
+            else if (tanggal.isEmpty() || jumlah.isEmpty()) {
+                Toast.makeText(this, "Tanggal dan jumlah harus diisi", Toast.LENGTH_SHORT).show()
+            }
+            else {
+                val kategori = binding.spKategori.selectedItem.toString()
+
+                _arTransaksi.add(dcTransaksi(tanggal, kategori, jumlah.toInt(), keterangan))
+                Toast.makeText(this, "$jenis berhasil dicatat", Toast.LENGTH_SHORT).show()
+
+                simpanKeSP()
+                tampilkanData()
+                hitungTotal()
+                resetForm()
+            }
+        }
+
+
     }
 
     private fun tampilkanData(){
@@ -91,5 +121,30 @@ class CatatActivity : AppCompatActivity() {
             binding.etTanggal.setText("$selectedDay/${selectedMonth+1}/$selectedYear")
         },year, month,day)
         datePickerDialog.show()
+    }
+
+    private fun hitungTotal(){
+        var total = 0
+        for (t in _arTransaksi){
+            total += t.jumlah
+        }
+        binding.tvTotal.text = "Total $jenis : Rp $total"
+    }
+
+    private fun simpanKeSP() {
+        val gson = Gson()
+        val json = gson.toJson(_arTransaksi)
+        sp.edit {
+            putString("sp$jenis", json)
+        }
+    }
+
+    private fun resetForm() {
+        binding.etTanggal.setText("")
+        binding.etJumlah.setText("")
+        binding.etKeterangan.setText("")
+        if (listKategori.isNotEmpty()) {
+            binding.spKategori.setSelection(0)
+        }
     }
 }
