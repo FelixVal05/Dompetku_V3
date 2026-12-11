@@ -59,4 +59,40 @@
         android:textStyle="bold">
     </TextView>
 
+    <TextView
+        android:id="@+id/tvLapPemasukan"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="Total Pemasukan : Rp 0"
+        android:textSize="15sp">
+    </TextView>
+
+    <TextView
+        android:id="@+id/tvLapPengeluaran"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="Total Pengeluaran : Rp 0"
+        android:textSize="15sp">
+    </TextView>
+
+    <TextView
+        android:id="@+id/tvLapJumlah"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="Jumlah Transaksi : 0"
+        android:textSize="15sp">
+    </TextView>
+
+    <TextView
+        android:id="@+id/tvLapSelisih"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="Selisih : Rp 0"
+        android:textSize="18sp"
+        android:textStyle="bold">
+    </TextView>
 </LinearLayout>
