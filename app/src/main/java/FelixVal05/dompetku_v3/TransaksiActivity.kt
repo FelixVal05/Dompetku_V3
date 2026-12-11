@@ -3,6 +3,7 @@ package FelixVal05.dompetku_v3
 import FelixVal05.dompetku_v3.databinding.ActivityTransaksiBinding
 import android.content.SharedPreferences
 import android.os.Bundle
+import android.widget.ArrayAdapter
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -18,6 +19,7 @@ class TransaksiActivity : AppCompatActivity() {
     private var _arPemasukan = ArrayList<dcTransaksi>()
     private var _arPengeluaran = ArrayList<dcTransaksi>()
     private val _arTampil = ArrayList<dcTransaksi>()
+    private val _listUrut = arrayListOf("Tanggal Terbaru", "Tanggal Terlama", "Jumlah Terbesar", "Jumlah Terkecil")
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -31,6 +33,9 @@ class TransaksiActivity : AppCompatActivity() {
         }
 
         sp = getSharedPreferences("data_sp", MODE_PRIVATE)
+
+        val adapterUrut = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, _listUrut)
+        binding.spUrut.adapter = adapterUrut
 
         binding.btnTerapkan.setOnClickListener {
             prosesData()
@@ -90,6 +95,12 @@ class TransaksiActivity : AppCompatActivity() {
             _arTampil.clear()
             _arTampil.addAll(hasilCari)
         }
+        when (binding.spUrut.selectedItemPosition) {
+            0 -> _arTampil.sortByDescending { ubahTanggal(it.tanggal) }
+            1 -> _arTampil.sortBy { ubahTanggal(it.tanggal) }
+            2 -> _arTampil.sortByDescending { it.jumlah }
+            3 -> _arTampil.sortBy { it.jumlah }
+        }
 
         binding.tvInfo.text = "Menampilkan ${_arTampil.size} transaksi"
         tampilkanData()
@@ -101,4 +112,11 @@ class TransaksiActivity : AppCompatActivity() {
         binding.rvSemuaTransaksi.adapter = adapterTrx
     }
 
+    private fun ubahTanggal(tanggal: String): Int {
+        val pecah = tanggal.split("/")
+        val hari = pecah[0].toInt()
+        val bulan = pecah[1].toInt()
+        val tahun = pecah[2].toInt()
+        return tahun * 10000 + bulan * 100 + hari
+    }
 }
