@@ -16,6 +16,41 @@
         android:textStyle="bold">
     </TextView>
 
+    <EditText
+        android:id="@+id/etNamaKategori"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:hint="Nama Kategori">
+    </EditText>
+    <RadioGroup
+        android:id="@+id/rgJenis"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+        <RadioButton
+            android:id="@+id/rbPemasukan"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:checked="true"
+            android:text="Pemasukan">
+        </RadioButton>
+        <RadioButton
+            android:id="@+id/rbPengeluaran"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Pengeluaran">
+        </RadioButton>
+    </RadioGroup>
+
+    <Button
+        android:id="@+id/btnSimpanKategori"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="Simpan">
+    </Button>
+
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvKategori"
         android:layout_width="match_parent"

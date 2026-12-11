@@ -2,6 +2,7 @@ package FelixVal05.dompetku_v3
 
 import FelixVal05.dompetku_v3.databinding.ActivityKategoriBinding
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -25,16 +26,34 @@ class KategoriActivity : AppCompatActivity() {
             insets
         }
 
-        _arKategori.add(dcKategori("Gaji","Pemasukan"))
-        _arKategori.add(dcKategori("Makan", "Pengeluaran"))
-        _arKategori.add(dcKategori("Transport", "Pengeluaran"))
+        binding.btnSimpanKategori.setOnClickListener {
+            val nama = binding.etNamaKategori.text.toString()
+            var jenis = "Pemasukan"
+            if (binding.rbPengeluaran.isChecked){
+                jenis = "Pengeluaran"
+            }
 
-        tampilkanData()
+            if (nama.isEmpty()){
+                Toast.makeText(this,"Nama Kategori harus diisi", Toast.LENGTH_SHORT).show()
+            }
+            else{
+                _arKategori.add(dcKategori(nama,jenis))
+                Toast.makeText(this,"$nama berhasil ditambahkan", Toast.LENGTH_SHORT).show()
+                tampilkanData()
+                resetForm()
+            }
+        }
+
     }
 
     private fun tampilkanData(){
         binding.rvKategori.layoutManager = LinearLayoutManager(this)
         val adapterKat = adapterKategori(_arKategori)
         binding.rvKategori.adapter = adapterKat
+    }
+
+    private fun resetForm(){
+        binding.etNamaKategori.setText("")
+        binding.rbPemasukan.isChecked = true
     }
 }
