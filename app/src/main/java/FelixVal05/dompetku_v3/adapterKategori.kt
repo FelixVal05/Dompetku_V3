@@ -6,6 +6,15 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 
 class adapterKategori(private val listKategori: ArrayList<dcKategori>): RecyclerView.Adapter<adapterKategori.ListViewHolder>() {
+
+    private lateinit var onItemClickCallback: OnItemClickCallBack
+    interface OnItemClickCallBack{
+        fun delData(pos: Int)
+    }
+    fun setOnItemClickCallBack(onItemClickCallBack: OnItemClickCallBack){
+        this.onItemClickCallback = onItemClickCallBack
+    }
+
     class ListViewHolder(val binding: ItemKategoriBinding) : RecyclerView.ViewHolder(binding.root)
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ListViewHolder {
@@ -21,5 +30,12 @@ class adapterKategori(private val listKategori: ArrayList<dcKategori>): Recycler
         val kategori = listKategori[position]
         holder.binding.tvNamaKategori.text = kategori.nama
         holder.binding.tvJenisKategori.text = kategori.jenis
+
+        holder.binding.btnHapus.setOnClickListener {
+            val pos = holder.bindingAdapterPosition
+            if (pos != RecyclerView.NO_POSITION && ::onItemClickCallback.isInitialized){
+                onItemClickCallback.delData(pos)
+            }
+        }
     }
 }

@@ -5,6 +5,7 @@ import android.content.SharedPreferences
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.edit
 import androidx.core.view.ViewCompat
@@ -65,6 +66,25 @@ class KategoriActivity : AppCompatActivity() {
     private fun tampilkanData(){
         binding.rvKategori.layoutManager = LinearLayoutManager(this)
         val adapterKat = adapterKategori(_arKategori)
+
+        adapterKat.setOnItemClickCallBack(object : adapterKategori.OnItemClickCallBack {
+            override fun delData(pos: Int) {
+                val item = _arKategori[pos]
+
+                AlertDialog.Builder(this@KategoriActivity)
+                    .setTitle("Konfirmasi Hapus")
+                    .setMessage("Apakah Benar Kategori ${item.nama} akan dihapus ?")
+                    .setPositiveButton("Hapus") {_, _ ->
+                        _arKategori.removeAt(pos)
+                        simpanKeSP()
+                        adapterKat.notifyItemRemoved(pos)
+                        adapterKat.notifyItemRangeChanged(pos, _arKategori.size-pos)
+                        Toast.makeText(this@KategoriActivity, "${item.nama} dihapus", Toast.LENGTH_SHORT).show()
+                    }
+                    .setNegativeButton("Batal",null)
+                    .show()
+            }
+        })
         binding.rvKategori.adapter = adapterKat
     }
 
