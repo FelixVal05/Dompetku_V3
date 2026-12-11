@@ -19,6 +19,8 @@ class KategoriActivity : AppCompatActivity() {
     private var _arKategori = ArrayList<dcKategori>()
     lateinit var sp: SharedPreferences
 
+    private var posisiEdit = -1
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -53,14 +55,23 @@ class KategoriActivity : AppCompatActivity() {
                 Toast.makeText(this,"Nama Kategori harus diisi", Toast.LENGTH_SHORT).show()
             }
             else{
-                _arKategori.add(dcKategori(nama,jenis))
-                Toast.makeText(this,"$nama berhasil ditambahkan", Toast.LENGTH_SHORT).show()
+                if (posisiEdit == -1){
+                    _arKategori.add(dcKategori(nama,jenis))
+                    Toast.makeText(this,"$nama berhasil ditambahkan", Toast.LENGTH_SHORT).show()
+                }
+                else {
+                    _arKategori[posisiEdit] = dcKategori(nama,jenis)
+                    Toast.makeText(this,"$nama berhasil diupdate", Toast.LENGTH_SHORT).show()
+                }
                 simpanKeSP()
                 tampilkanData()
                 resetForm()
             }
         }
 
+        binding.btnBatalKategori.setOnClickListener {
+            resetForm()
+        }
     }
 
     private fun tampilkanData(){
@@ -84,6 +95,18 @@ class KategoriActivity : AppCompatActivity() {
                     .setNegativeButton("Batal",null)
                     .show()
             }
+
+            override fun onItemClicked(pos: Int) {
+                posisiEdit = pos
+                binding.etNamaKategori.setText(_arKategori[pos].nama)
+                if (_arKategori[pos].jenis == "Pemasukan"){
+                    binding.rbPemasukan.isChecked = true
+                }
+                else {
+                    binding.rbPengeluaran.isChecked = true
+                }
+                binding.btnSimpanKategori.text = "Update"
+            }
         })
         binding.rvKategori.adapter = adapterKat
     }
@@ -91,6 +114,8 @@ class KategoriActivity : AppCompatActivity() {
     private fun resetForm(){
         binding.etNamaKategori.setText("")
         binding.rbPemasukan.isChecked = true
+        binding.btnSimpanKategori.text = "Simpan"
+        posisiEdit = -1
     }
 
     private fun simpanKeSP(){

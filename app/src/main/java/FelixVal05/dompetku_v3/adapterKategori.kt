@@ -9,6 +9,7 @@ class adapterKategori(private val listKategori: ArrayList<dcKategori>): Recycler
 
     private lateinit var onItemClickCallback: OnItemClickCallBack
     interface OnItemClickCallBack{
+        fun onItemClicked(pos: Int)
         fun delData(pos: Int)
     }
     fun setOnItemClickCallBack(onItemClickCallBack: OnItemClickCallBack){
@@ -35,6 +36,13 @@ class adapterKategori(private val listKategori: ArrayList<dcKategori>): Recycler
             val pos = holder.bindingAdapterPosition
             if (pos != RecyclerView.NO_POSITION && ::onItemClickCallback.isInitialized){
                 onItemClickCallback.delData(pos)
+            }
+        }
+
+        holder.itemView.setOnClickListener {
+            val pos = holder.bindingAdapterPosition
+            if (pos != RecyclerView.NO_POSITION && ::onItemClickCallback.isInitialized){
+                onItemClickCallback.onItemClicked(pos)
             }
         }
     }

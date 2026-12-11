@@ -43,13 +43,29 @@
         </RadioButton>
     </RadioGroup>
 
-    <Button
-        android:id="@+id/btnSimpanKategori"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
-        android:text="Simpan">
-    </Button>
+        android:orientation="horizontal">
+        <Button
+            android:id="@+id/btnSimpanKategori"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginEnd="4dp"
+            android:text="Simpan">
+        </Button>
+        <Button
+            android:id="@+id/btnBatalKategori"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginEnd="4dp"
+            android:text="Batal">
+        </Button>
+
+    </LinearLayout>
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvKategori"
