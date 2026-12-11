@@ -1,11 +1,15 @@
 package FelixVal05.dompetku_v3
 
 import FelixVal05.dompetku_v3.databinding.ActivityTransaksiBinding
+import android.content.Intent
 import android.content.SharedPreferences
 import android.os.Bundle
 import android.widget.ArrayAdapter
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.edit
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -59,6 +63,14 @@ class TransaksiActivity : AppCompatActivity() {
         return hasil
     }
 
+    private fun simpanKeSP(key: String, list: ArrayList<dcTransaksi>) {
+        val gson = Gson()
+        val json = gson.toJson(list)
+        sp.edit {
+            putString(key, json)
+        }
+    }
+
     private fun loadData() {
         _arPemasukan = ambilData("spPemasukan")
         for (t in _arPemasukan) {
@@ -109,6 +121,48 @@ class TransaksiActivity : AppCompatActivity() {
     private fun tampilkanData() {
         binding.rvSemuaTransaksi.layoutManager = LinearLayoutManager(this)
         val adapterTrx = adapterTransaksi(_arTampil)
+
+        adapterTrx.setOnItemClickCallBack(object : adapterTransaksi.OnItemClickCallBack {
+            override fun onItemClicked(pos: Int) {
+                val item = _arTampil[pos]
+
+                var posisiAsli = -1
+                if (item.jenis == "Pemasukan") {
+                    posisiAsli = _arPemasukan.indexOf(item)
+                }
+                else {
+                    posisiAsli = _arPengeluaran.indexOf(item)
+                }
+
+                val intent = Intent(this@TransaksiActivity, CatatActivity::class.java)
+                intent.putExtra("jenis", item.jenis)
+                intent.putExtra("posisi", posisiAsli)
+                startActivity(intent)
+            }
+
+            override fun delData(pos: Int) {
+                val item = _arTampil[pos]
+
+                AlertDialog.Builder(this@TransaksiActivity)
+                    .setTitle("Konfirmasi Hapus")
+                    .setMessage("Apakah Benar ${item.jenis} ${item.kategori} Rp ${item.jumlah} akan dihapus ?")
+                    .setPositiveButton("Hapus") { _, _ ->
+                        if (item.jenis == "Pemasukan") {
+                            _arPemasukan.remove(item)
+                            simpanKeSP("spPemasukan", _arPemasukan)
+                        }
+                        else {
+                            _arPengeluaran.remove(item)
+                            simpanKeSP("spPengeluaran", _arPengeluaran)
+                        }
+                        prosesData()
+                        Toast.makeText(this@TransaksiActivity, "Data dihapus", Toast.LENGTH_SHORT).show()
+                    }
+                    .setNegativeButton("Batal", null)
+                    .show()
+            }
+        })
+
         binding.rvSemuaTransaksi.adapter = adapterTrx
     }
 

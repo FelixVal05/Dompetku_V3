@@ -79,6 +79,11 @@ class CatatActivity : AppCompatActivity() {
         tampilkanData()
         hitungTotal()
 
+        val posisi = intent.getIntExtra("posisi", -1)
+        if (posisi != -1) {
+            isiForm(posisi)
+        }
+
         binding.etTanggal.setOnClickListener {
             pilihTanggal()
         }
@@ -117,14 +122,32 @@ class CatatActivity : AppCompatActivity() {
         binding.btnBatal.setOnClickListener {
             resetForm()
         }
+    }
 
+    private fun isiForm(pos: Int) {
+        posisiEdit = pos
+        val item = _arTransaksi[pos]
 
+        binding.etTanggal.setText(item.tanggal)
+        binding.etJumlah.setText(item.jumlah.toString())
+        binding.etKeterangan.setText(item.keterangan)
+
+        val idx = listKategori.indexOf(item.kategori)
+        if (idx >= 0) {
+            binding.spKategori.setSelection(idx)
+        }
+
+        binding.btnSimpan.text = "Update"
     }
 
     private fun tampilkanData(){
         binding.rvTransaksi.layoutManager = LinearLayoutManager(this)
         val adapterTrans = adapterTransaksi(_arTransaksi)
         adapterTrans.setOnItemClickCallBack(object : adapterTransaksi.OnItemClickCallBack {
+            override fun onItemClicked(pos: Int) {
+                isiForm(pos)
+            }
+
             override fun delData(pos: Int) {
                 val item = _arTransaksi[pos]
 
@@ -141,22 +164,6 @@ class CatatActivity : AppCompatActivity() {
                     }
                     .setNegativeButton("Batal", null)
                     .show()
-            }
-
-            override fun onItemClicked(pos: Int) {
-                posisiEdit = pos
-                val item = _arTransaksi[pos]
-
-                binding.etTanggal.setText(item.tanggal)
-                binding.etJumlah.setText(item.jumlah.toString())
-                binding.etKeterangan.setText(item.keterangan)
-
-                val idx = listKategori.indexOf(item.kategori)
-                if (idx >= 0) {
-                    binding.spKategori.setSelection(idx)
-                }
-
-                binding.btnSimpan.text = "Update"
             }
         })
         binding.rvTransaksi.adapter = adapterTrans
