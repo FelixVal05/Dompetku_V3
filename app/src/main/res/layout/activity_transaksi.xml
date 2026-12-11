@@ -23,6 +23,37 @@
         android:layout_marginTop="8dp"
         android:hint="Cari kategori / keterangan">
     </EditText>
+    <RadioGroup
+        android:id="@+id/rgFilter"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <RadioButton
+            android:id="@+id/rbSemua"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:checked="true"
+            android:text="Semua">
+        </RadioButton>
+
+        <RadioButton
+            android:id="@+id/rbFilterPemasukan"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Masuk">
+        </RadioButton>
+
+        <RadioButton
+            android:id="@+id/rbFilterPengeluaran"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Keluar">
+        </RadioButton>
+    </RadioGroup>
     <Button
         android:id="@+id/btnTerapkan"
         android:layout_width="match_parent"

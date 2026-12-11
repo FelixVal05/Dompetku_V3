@@ -68,8 +68,16 @@ class TransaksiActivity : AppCompatActivity() {
 
     private fun prosesData() {
         _arTampil.clear()
-        _arTampil.addAll(_arPemasukan)
-        _arTampil.addAll(_arPengeluaran)
+        if (binding.rbSemua.isChecked){
+            _arTampil.addAll(_arPemasukan)
+            _arTampil.addAll(_arPengeluaran)
+        }
+        else if (binding.rbFilterPemasukan.isChecked) {
+            _arTampil.addAll(_arPemasukan)
+        }
+        else {
+            _arTampil.addAll(_arPengeluaran)
+        }
 
         val cari = binding.etCari.text.toString().lowercase()
         if (cari.isNotEmpty()){
