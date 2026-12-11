@@ -31,6 +31,10 @@ class TransaksiActivity : AppCompatActivity() {
         }
 
         sp = getSharedPreferences("data_sp", MODE_PRIVATE)
+
+        binding.btnTerapkan.setOnClickListener {
+            prosesData()
+        }
     }
 
     override fun onResume() {
@@ -66,6 +70,18 @@ class TransaksiActivity : AppCompatActivity() {
         _arTampil.clear()
         _arTampil.addAll(_arPemasukan)
         _arTampil.addAll(_arPengeluaran)
+
+        val cari = binding.etCari.text.toString().lowercase()
+        if (cari.isNotEmpty()){
+            val hasilCari = ArrayList<dcTransaksi>()
+            for (t in _arTampil){
+                if (t.kategori.lowercase().contains(cari) || t.keterangan.lowercase().contains(cari)){
+                    hasilCari.add(t)
+                }
+            }
+            _arTampil.clear()
+            _arTampil.addAll(hasilCari)
+        }
 
         binding.tvInfo.text = "Menampilkan ${_arTampil.size} transaksi"
         tampilkanData()

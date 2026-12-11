@@ -16,6 +16,20 @@
         android:textStyle="bold">
     </TextView>
 
+    <EditText
+        android:id="@+id/etCari"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:hint="Cari kategori / keterangan">
+    </EditText>
+    <Button
+        android:id="@+id/btnTerapkan"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Terapkan">
+    </Button>
+
     <TextView
         android:id="@+id/tvInfo"
         android:layout_width="wrap_content"
