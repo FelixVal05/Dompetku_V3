@@ -51,6 +51,11 @@ class MainActivity : AppCompatActivity() {
             val intent = Intent(this, TransaksiActivity::class.java)
             startActivity(intent)
         }
+
+        binding.btnLaporan.setOnClickListener {
+            val intent = Intent(this, LaporanActivity::class.java)
+            startActivity(intent)
+        }
     }
 
     override fun onResume() {

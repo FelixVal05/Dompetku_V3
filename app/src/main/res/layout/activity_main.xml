@@ -77,4 +77,12 @@
         android:layout_marginTop="16dp"
         android:text="Daftar Transaksi">
     </Button>
+
+    <Button
+        android:id="@+id/btnLaporan"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="Laporan Bulanan">
+    </Button>
 </LinearLayout>
