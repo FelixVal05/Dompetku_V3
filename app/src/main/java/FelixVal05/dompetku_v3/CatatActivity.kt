@@ -7,6 +7,7 @@ import android.os.Bundle
 import android.widget.ArrayAdapter
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.edit
 import androidx.core.view.ViewCompat
@@ -108,6 +109,25 @@ class CatatActivity : AppCompatActivity() {
     private fun tampilkanData(){
         binding.rvTransaksi.layoutManager = LinearLayoutManager(this)
         val adapterTrans = adapterTransaksi(_arTransaksi)
+        adapterTrans.setOnItemClickCallBack(object : adapterTransaksi.OnItemClickCallBack {
+            override fun delData(pos: Int) {
+                val item = _arTransaksi[pos]
+
+                AlertDialog.Builder(this@CatatActivity)
+                    .setTitle("Konfirmasi Hapus $jenis")
+                    .setMessage("Apakah Benar $jenis ${item.kategori} Rp ${item.jumlah} akan dihapus ?")
+                    .setPositiveButton("Hapus") { _, _ ->
+                        _arTransaksi.removeAt(pos)
+                        simpanKeSP()
+                        adapterTrans.notifyItemRemoved(pos)
+                        adapterTrans.notifyItemRangeChanged(pos, _arTransaksi.size - pos)
+                        hitungTotal()       // ← bedanya sama Kategori: total dihitung ulang
+                        Toast.makeText(this@CatatActivity, "Data dihapus", Toast.LENGTH_SHORT).show()
+                    }
+                    .setNegativeButton("Batal", null)
+                    .show()
+            }
+        })
         binding.rvTransaksi.adapter = adapterTrans
     }
 

@@ -7,6 +7,13 @@ import androidx.recyclerview.widget.RecyclerView
 
 class adapterTransaksi(private val listTransaksi: ArrayList<dcTransaksi>) : RecyclerView.Adapter<adapterTransaksi.ListViewHolder>() {
 
+    private lateinit var onItemClickCallBack: OnItemClickCallBack
+    interface OnItemClickCallBack {
+        fun delData(pos: Int)
+    }
+    fun setOnItemClickCallBack(onItemClickCallBack: OnItemClickCallBack) {
+        this.onItemClickCallBack = onItemClickCallBack
+    }
     class ListViewHolder(val binding: ItemTransaksiBinding) : RecyclerView.ViewHolder(binding.root)
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ListViewHolder {
@@ -24,5 +31,12 @@ class adapterTransaksi(private val listTransaksi: ArrayList<dcTransaksi>) : Recy
         holder.binding.tvTanggal.text = transaksi.tanggal
         holder.binding.tvKeterangan.text = transaksi.keterangan
         holder.binding.tvJumlah.text = "Rp ${transaksi.jumlah}"
+
+        holder.binding.btnHapus.setOnClickListener {
+            val pos = holder.bindingAdapterPosition
+            if (pos != RecyclerView.NO_POSITION && ::onItemClickCallBack.isInitialized) {
+                onItemClickCallBack.delData(pos)
+            }
+        }
     }
 }
