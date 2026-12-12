@@ -1,95 +1,129 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="16dp"
+    android:background="@color/hitam"
     tools:context=".TransaksiActivity">
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Daftar Transaksi"
-        android:textSize="22sp"
-        android:textStyle="bold">
-    </TextView>
-
-    <EditText
-        android:id="@+id/etCari"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:hint="Cari kategori / keterangan">
-    </EditText>
-    <RadioGroup
-        android:id="@+id/rgFilter"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal">
-
-        <RadioButton
-            android:id="@+id/rbSemua"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:checked="true"
-            android:text="Semua">
-        </RadioButton>
-
-        <RadioButton
-            android:id="@+id/rbFilterPemasukan"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="Masuk">
-        </RadioButton>
-
-        <RadioButton
-            android:id="@+id/rbFilterPengeluaran"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="Keluar">
-        </RadioButton>
-    </RadioGroup>
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center_vertical"
-        android:orientation="horizontal">
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="16dp">
 
-        <Spinner
-            android:id="@+id/spUrut"
-            android:layout_width="0dp"
-            android:layout_height="48dp"
-            android:layout_weight="1">
-        </Spinner>
-
-        <Button
-            android:id="@+id/btnTerapkan"
+        <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Terapkan">
-        </Button>
+            android:text="Daftar Transaksi"
+            android:textColor="@color/orange"
+            android:textSize="24sp"
+            android:textStyle="bold">
+        </TextView>
+
+        <EditText
+            android:id="@+id/etCari"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_input"
+            android:hint="Cari kategori / keterangan"
+            android:padding="12dp"
+            android:textColor="@color/white"
+            android:textColorHint="@color/abu">
+        </EditText>
+
+        <RadioGroup
+            android:id="@+id/rgFilter"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
+
+            <RadioButton
+                android:id="@+id/rbSemua"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:checked="true"
+                android:text="Semua"
+                android:textColor="@color/white"
+                app:buttonTint="@color/orange">
+            </RadioButton>
+
+            <RadioButton
+                android:id="@+id/rbFilterPemasukan"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Masuk"
+                android:textColor="@color/white"
+                app:buttonTint="@color/orange">
+            </RadioButton>
+
+            <RadioButton
+                android:id="@+id/rbFilterPengeluaran"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Keluar"
+                android:textColor="@color/white"
+                app:buttonTint="@color/orange">
+            </RadioButton>
+
+        </RadioGroup>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <Spinner
+                android:id="@+id/spUrut"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/bg_input"
+                android:paddingStart="8dp">
+            </Spinner>
+
+            <Button
+                android:id="@+id/btnTerapkan"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:backgroundTint="@color/orange"
+                android:text="Terapkan"
+                android:textColor="@color/black">
+            </Button>
+
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvInfo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Menampilkan 0 transaksi"
+            android:textColor="@color/abu"
+            android:textSize="13sp">
+        </TextView>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvSemuaTransaksi"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginTop="8dp">
+        </androidx.recyclerview.widget.RecyclerView>
 
     </LinearLayout>
-
-    <TextView
-        android:id="@+id/tvInfo"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
-        android:text="Menampilkan 0 transaksi"
-        android:textSize="13sp">
-    </TextView>
-
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/rvSemuaTransaksi"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_marginTop="8dp">
-    </androidx.recyclerview.widget.RecyclerView>
 
 </LinearLayout>

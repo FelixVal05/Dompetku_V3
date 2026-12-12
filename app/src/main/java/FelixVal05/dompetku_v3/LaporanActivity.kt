@@ -83,7 +83,6 @@ class LaporanActivity : AppCompatActivity() {
                 }
             }
 
-            // BARU: cek pengeluaran satu-satu
             for (t in arPengeluaran) {
                 val pecah = t.tanggal.split("/")
                 if (pecah[1].toInt() == bulan && pecah[2].toInt() == tahun) {

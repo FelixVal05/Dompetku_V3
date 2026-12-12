@@ -2,87 +2,117 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
-    android:orientation="vertical"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".MainActivity"
-    android:gravity="top|center_horizontal"
-    android:padding="16dp">
+    android:orientation="vertical"
+    android:background="@color/hitam"
+    tools:context=".MainActivity">
 
-    <TextView
-        android:id="@+id/tvJudul"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Dompetku"
-        android:textSize="24sp"
-        android:textStyle="bold">
-    </TextView>
-
-    <TextView
-        android:id="@+id/tvTotalPemasukan"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:text="Total Pemasukan : Rp 0"
-        android:textSize="16sp">
-    </TextView>
-
-    <TextView
-        android:id="@+id/tvTotalPengeluaran"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
-        android:text="Total Pengeluaran : Rp 0"
-        android:textSize="16sp">
-    </TextView>
-
-    <TextView
-        android:id="@+id/tvSaldo"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
-        android:text="Saldo : Rp 0"
-        android:textSize="20sp"
-        android:textStyle="bold">
-    </TextView>
-
-    <Button
-        android:id="@+id/btnKategori"
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:text="Kategori">
-    </Button>
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="16dp">
 
-    <Button
-        android:id="@+id/btnPemasukan"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:text="Catat Pemasukan">
-    </Button>
+        <TextView
+            android:id="@+id/tvJudul"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="DompetKu"
+            android:textColor="@color/orange"
+            android:textSize="28sp"
+            android:textStyle="bold">
+        </TextView>
 
-    <Button
-        android:id="@+id/btnPengeluaran"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:text="Catat Pengeluaran">
-    </Button>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/bg_saldo"
+            android:orientation="vertical"
+            android:padding="20dp">
 
-    <Button
-        android:id="@+id/btnTransaksi"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:text="Daftar Transaksi">
-    </Button>
+            <TextView
+                android:id="@+id/tvSaldo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Saldo : Rp 0"
+                android:textColor="@color/orange"
+                android:textSize="24sp"
+                android:textStyle="bold">
+            </TextView>
 
-    <Button
-        android:id="@+id/btnLaporan"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:text="Laporan Bulanan">
-    </Button>
+            <TextView
+                android:id="@+id/tvTotalPemasukan"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Total Pemasukan : Rp 0"
+                android:textColor="@color/white"
+                android:textSize="14sp">
+            </TextView>
+
+            <TextView
+                android:id="@+id/tvTotalPengeluaran"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Total Pengeluaran : Rp 0"
+                android:textColor="@color/white"
+                android:textSize="14sp">
+            </TextView>
+
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnPemasukan"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:backgroundTint="@color/orange"
+            android:text="Catat Pemasukan"
+            android:textColor="@color/black">
+        </Button>
+
+        <Button
+            android:id="@+id/btnPengeluaran"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:backgroundTint="@color/orange"
+            android:text="Catat Pengeluaran"
+            android:textColor="@color/black">
+        </Button>
+
+        <Button
+            android:id="@+id/btnTransaksi"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:backgroundTint="@color/hitam_card"
+            android:text="Daftar Transaksi"
+            android:textColor="@color/orange">
+        </Button>
+
+        <Button
+            android:id="@+id/btnLaporan"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:backgroundTint="@color/hitam_card"
+            android:text="Laporan Bulanan"
+            android:textColor="@color/orange">
+        </Button>
+
+        <Button
+            android:id="@+id/btnKategori"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:backgroundTint="@color/hitam_card"
+            android:text="Kelola Kategori"
+            android:textColor="@color/orange">
+        </Button>
+
+    </LinearLayout>
+
 </LinearLayout>
