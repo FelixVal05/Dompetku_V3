@@ -4,10 +4,14 @@ import FelixVal05.dompetku_v3.databinding.ActivityMainBinding
 import android.content.Intent
 import android.content.SharedPreferences
 import android.os.Bundle
+import android.util.Log
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.google.firebase.Firebase
+import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.firestore.firestore
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 
@@ -56,6 +60,18 @@ class MainActivity : AppCompatActivity() {
             val intent = Intent(this, LaporanActivity::class.java)
             startActivity(intent)
         }
+
+        val db = Firebase.firestore
+        db.collection("tbTes")
+            .document("tes1")
+            .set(dcKategori("Tes","Pemasukan"))
+            .addOnSuccessListener {
+                Log.d("Firebase", "Berhasil kirim ke Firestore")
+            }
+            .addOnFailureListener {
+                Log.d("Firebase", "Gagal: " + it.message.toString())
+            }
+
     }
 
     override fun onResume() {
