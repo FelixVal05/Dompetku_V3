@@ -50,6 +50,10 @@ class TransaksiActivity : AppCompatActivity() {
         binding.btnTerapkan.setOnClickListener {
             prosesData()
         }
+
+        binding.btnSyncSemua.setOnClickListener {
+            syncSemua()
+        }
     }
 
     override fun onResume() {
@@ -118,6 +122,18 @@ class TransaksiActivity : AppCompatActivity() {
             1 -> _arTampil.sortBy { ubahTanggal(it.tanggal) }
             2 -> _arTampil.sortByDescending { it.jumlah }
             3 -> _arTampil.sortBy { it.jumlah }
+        }
+
+        var belumSync = 0
+        for (t in _arPemasukan){
+            if (!t.sync){
+                belumSync++
+            }
+        }
+        for (t in _arPengeluaran){
+            if (!t.sync){
+                belumSync++
+            }
         }
 
         binding.tvInfo.text = "Menampilkan ${_arTampil.size} transaksi"
@@ -210,5 +226,30 @@ class TransaksiActivity : AppCompatActivity() {
     private fun simpanSemua(){
         simpanKeSP("spPemasukan",_arPemasukan)
         simpanKeSP("spPengeluaran",_arPengeluaran)
+    }
+
+    private fun syncSemua(){
+        var jumlahBelum = 0
+
+        for (t in _arPemasukan){
+            if(!t.sync){
+                jumlahBelum++
+                syncSatu(t)
+            }
+        }
+
+        for (t in _arPengeluaran) {
+            if (!t.sync) {
+                jumlahBelum++
+                syncSatu(t)
+            }
+        }
+
+        if (jumlahBelum == 0) {
+            Toast.makeText(this, "Semua data sudah sync", Toast.LENGTH_SHORT).show()
+        }
+        else {
+            Toast.makeText(this, "Sync $jumlahBelum data...", Toast.LENGTH_SHORT).show()
+        }
     }
 }
