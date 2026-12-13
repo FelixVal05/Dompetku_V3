@@ -168,11 +168,13 @@ class CatatActivity : AppCompatActivity() {
                     .setTitle("Konfirmasi Hapus $jenis")
                     .setMessage("Apakah Benar $jenis ${item.kategori} Rp ${item.jumlah} akan dihapus ?")
                     .setPositiveButton("Hapus") { _, _ ->
+                        hapusDiCloud(item)
                         _arTransaksi.removeAt(pos)
                         simpanKeSP()
                         adapterTrans.notifyItemRemoved(pos)
                         adapterTrans.notifyItemRangeChanged(pos, _arTransaksi.size - pos)
                         hitungTotal()
+                        resetForm()
                         Toast.makeText(this@CatatActivity, "Data dihapus", Toast.LENGTH_SHORT).show()
                     }
                     .setNegativeButton("Batal", null)
@@ -243,5 +245,17 @@ class CatatActivity : AppCompatActivity() {
         }
         binding.btnSimpan.text = "Simpan"
         posisiEdit = -1
+    }
+
+    private fun hapusDiCloud(item: dcTransaksi){
+        db.collection("tbTransaksi")
+            .document(item.id)
+            .delete()
+            .addOnSuccessListener {
+                Log.d("Firebase", "${item.id} dihapus di cloud")
+            }
+            .addOnFailureListener {
+                Log.d("Firebase", it.message.toString())
+            }
     }
 }

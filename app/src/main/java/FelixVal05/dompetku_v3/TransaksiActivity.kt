@@ -169,6 +169,7 @@ class TransaksiActivity : AppCompatActivity() {
                     .setTitle("Konfirmasi Hapus")
                     .setMessage("Apakah Benar ${item.jenis} ${item.kategori} Rp ${item.jumlah} akan dihapus ?")
                     .setPositiveButton("Hapus") { _, _ ->
+                        hapusDiCloud(item)
                         if (item.jenis == "Pemasukan") {
                             _arPemasukan.remove(item)
                             simpanKeSP("spPemasukan", _arPemasukan)
@@ -251,5 +252,17 @@ class TransaksiActivity : AppCompatActivity() {
         else {
             Toast.makeText(this, "Sync $jumlahBelum data...", Toast.LENGTH_SHORT).show()
         }
+    }
+
+    private fun hapusDiCloud(item: dcTransaksi){
+        db.collection("tbTransaksi")
+            .document(item.id)
+            .delete()
+            .addOnSuccessListener {
+                Log.d("Firebase", "${item.id} dihapus di cloud")
+            }
+            .addOnFailureListener {
+                Log.d("Firebase", it.message.toString())
+            }
     }
 }
