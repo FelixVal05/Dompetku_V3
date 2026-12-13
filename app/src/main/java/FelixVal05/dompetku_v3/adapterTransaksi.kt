@@ -11,6 +11,7 @@ class adapterTransaksi(private val listTransaksi: ArrayList<dcTransaksi>) : Recy
     interface OnItemClickCallBack {
         fun onItemClicked(pos: Int)
         fun delData(pos: Int)
+        fun syncData(pos: Int)
     }
     fun setOnItemClickCallBack(onItemClickCallBack: OnItemClickCallBack) {
         this.onItemClickCallBack = onItemClickCallBack
@@ -57,6 +58,13 @@ class adapterTransaksi(private val listTransaksi: ArrayList<dcTransaksi>) : Recy
             val pos = holder.bindingAdapterPosition
             if (pos != RecyclerView.NO_POSITION && ::onItemClickCallBack.isInitialized) {
                 onItemClickCallBack.onItemClicked(pos)
+            }
+        }
+
+        holder.binding.btnSync.setOnClickListener {
+            val pos = holder.bindingAdapterPosition
+            if (pos != RecyclerView.NO_POSITION && ::onItemClickCallBack.isInitialized) {
+                onItemClickCallBack.syncData(pos)
             }
         }
     }

@@ -4,6 +4,7 @@ import FelixVal05.dompetku_v3.databinding.ActivityTransaksiBinding
 import android.content.Intent
 import android.content.SharedPreferences
 import android.os.Bundle
+import android.util.Log
 import android.widget.ArrayAdapter
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
@@ -13,12 +14,16 @@ import androidx.core.content.edit
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.google.firebase.Firebase
+import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.firestore.firestore
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 
 class TransaksiActivity : AppCompatActivity() {
     private lateinit var binding: ActivityTransaksiBinding
     lateinit var sp: SharedPreferences
+    lateinit var db: FirebaseFirestore
 
     private var _arPemasukan = ArrayList<dcTransaksi>()
     private var _arPengeluaran = ArrayList<dcTransaksi>()
@@ -37,6 +42,7 @@ class TransaksiActivity : AppCompatActivity() {
         }
 
         sp = getSharedPreferences("data_sp", MODE_PRIVATE)
+        db = Firebase.firestore
 
         val adapterUrut = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, _listUrut)
         binding.spUrut.adapter = adapterUrut
@@ -161,6 +167,17 @@ class TransaksiActivity : AppCompatActivity() {
                     .setNegativeButton("Batal", null)
                     .show()
             }
+
+            override fun syncData(pos: Int) {
+                val item = _arTampil[pos]
+                if (item.sync){
+                    Toast.makeText(this@TransaksiActivity, "Data ini sudah sync", Toast.LENGTH_SHORT).show()
+                }
+                else {
+                    syncSatu(item)
+                    Toast.makeText(this@TransaksiActivity, "Sync ${item.kategori}...", Toast.LENGTH_SHORT).show()
+                }
+            }
         })
 
         binding.rvSemuaTransaksi.adapter = adapterTrx
@@ -172,5 +189,26 @@ class TransaksiActivity : AppCompatActivity() {
         val bulan = pecah[1].toInt()
         val tahun = pecah[2].toInt()
         return tahun * 10000 + bulan * 100 + hari
+    }
+
+    private fun syncSatu(item: dcTransaksi){
+        db.collection("tbTransaksi")
+            .document(item.id)
+            .set(item)
+            .addOnSuccessListener {
+                item.sync = true
+                simpanSemua()
+                prosesData()
+                Log.d("Firebase", "${item.id} berhasil di-sync")
+            }
+            .addOnFailureListener {
+                Log.d("Firebase", it.message.toString())
+                Toast.makeText(this@TransaksiActivity, "Sync gagal", Toast.LENGTH_SHORT).show()
+            }
+    }
+
+    private fun simpanSemua(){
+        simpanKeSP("spPemasukan",_arPemasukan)
+        simpanKeSP("spPengeluaran",_arPengeluaran)
     }
 }

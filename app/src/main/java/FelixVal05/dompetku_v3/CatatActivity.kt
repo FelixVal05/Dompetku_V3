@@ -4,6 +4,7 @@ import FelixVal05.dompetku_v3.databinding.ActivityCatatBinding
 import android.app.DatePickerDialog
 import android.content.SharedPreferences
 import android.os.Bundle
+import android.util.Log
 import android.widget.ArrayAdapter
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
@@ -13,6 +14,9 @@ import androidx.core.content.edit
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.google.firebase.Firebase
+import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.firestore.firestore
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import java.util.Calendar
@@ -24,6 +28,7 @@ class CatatActivity : AppCompatActivity() {
     private var jenis = "Pemasukan"
 
     lateinit var sp: SharedPreferences
+    lateinit var db: FirebaseFirestore
     private var _arKategori = ArrayList<dcKategori>()
     private var listKategori = ArrayList<String>()
     private var posisiEdit = -1
@@ -50,6 +55,8 @@ class CatatActivity : AppCompatActivity() {
         binding.tvJudulCatat.text = "Catat $jenis"
 
         sp = getSharedPreferences("data_sp",MODE_PRIVATE)
+        db = Firebase.firestore
+
         username = sp.getString("spLogin","").toString()
 
         val gson = Gson()
@@ -171,6 +178,30 @@ class CatatActivity : AppCompatActivity() {
                     .setNegativeButton("Batal", null)
                     .show()
             }
+
+            override fun syncData(pos: Int) {
+                val item = _arTransaksi[pos]
+                if (item.sync){
+                    Toast.makeText(this@CatatActivity, "Data ini sudah sync", Toast.LENGTH_SHORT).show()
+                }
+                else {
+                    db.collection("tbTransaksi")
+                        .document(item.id)
+                        .set(item)
+                        .addOnSuccessListener {
+                            item.sync = true
+                            simpanKeSP()
+                            adapterTrans.notifyItemChanged(pos)
+                            Toast.makeText(this@CatatActivity, "${item.kategori} berhasil di-sync", Toast.LENGTH_SHORT).show()
+                        }
+                        .addOnFailureListener {
+                            Log.d("Firebase", it.message.toString())
+                            Toast.makeText(this@CatatActivity, "Sync gagal", Toast.LENGTH_SHORT).show()
+                        }
+                }
+            }
+
+
         })
         binding.rvTransaksi.adapter = adapterTrans
     }
