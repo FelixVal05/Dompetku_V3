@@ -56,6 +56,9 @@ class RegisterActivity : AppCompatActivity() {
                         else {
                             tambahUser(username,password)
                         }
+                        Log.d("Firebase", "$username berhasil register")
+                        Toast.makeText(this@RegisterActivity, "Register berhasil, silakan login", Toast.LENGTH_SHORT).show()
+                        finish()
                     }
                     .addOnFailureListener {
                         Log.d("Firebase", it.message.toString())
