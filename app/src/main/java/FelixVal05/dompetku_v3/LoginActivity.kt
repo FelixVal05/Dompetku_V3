@@ -14,6 +14,7 @@ import androidx.core.view.WindowInsetsCompat
 import com.google.firebase.Firebase
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.firestore
+import com.google.gson.Gson
 
 class LoginActivity : AppCompatActivity() {
     private lateinit var binding: ActivityLoginBinding
@@ -53,19 +54,13 @@ class LoginActivity : AppCompatActivity() {
                     .addOnSuccessListener { result ->
                         var cocok = false
                         for (item in result){
-                            if (item["username"].toString() == username && item["password"].toString() == password){
+                            if (item.data["username"].toString() == username && item["password"].toString() == password){
                                 cocok = true
                             }
                         }
 
                         if (cocok){
-                            sp.edit {
-                                putString("spLogin",username)
-                            }
-                            Toast.makeText(this@LoginActivity, "Selamat datang, $username", Toast.LENGTH_SHORT).show()
-                            val intent = Intent(this, MainActivity::class.java)
-                            startActivity(intent)
-                            finish()
+                            ambilDataCloud(username)
                         }
                         else {
                             Toast.makeText(this@LoginActivity, "Username atau password salah", Toast.LENGTH_SHORT).show()
@@ -83,5 +78,51 @@ class LoginActivity : AppCompatActivity() {
             startActivity(intent)
         }
 
+    }
+
+    private fun ambilDataCloud(username: String){
+        db.collection("tbTransaksi").get()
+            .addOnSuccessListener { result ->
+                val arPemasukan = ArrayList<dcTransaksi>()
+                val arPengeluaran = ArrayList<dcTransaksi>()
+
+                for (item in result){
+                    if (item.data["username"].toString() == username){
+                        val t = dcTransaksi(
+                            item.data["tanggal"].toString(),
+                            item.data["kategori"].toString(),
+                            item.data["jumlah"].toString().toInt(),
+                            item.data["keterangan"].toString(),
+                            item.data["jenis"].toString(),
+                            item.data["id"].toString(),
+                            username,
+                            true
+                        )
+
+                        if (t.jenis == "Pemasukan"){
+                            arPemasukan.add(t)
+                        }
+                        else {
+                            arPengeluaran.add(t)
+                        }
+                    }
+                }
+
+                val gson = Gson()
+                sp.edit {
+                    putString("spPemasukan", gson.toJson(arPemasukan))
+                    putString("spPengeluaran", gson.toJson(arPengeluaran))
+                    putString("spLogin", username)
+                }
+
+                Toast.makeText(this@LoginActivity, "Selamat datang, $username", Toast.LENGTH_SHORT).show()
+                val intent = Intent(this@LoginActivity, MainActivity::class.java)
+                startActivity(intent)
+                finish()
+            }
+            .addOnFailureListener {
+                Log.d("Firebase", it.message.toString())
+                Toast.makeText(this@LoginActivity, "Gagal mengambil data", Toast.LENGTH_SHORT).show()
+            }
     }
 }

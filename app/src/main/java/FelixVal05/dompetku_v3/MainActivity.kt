@@ -109,12 +109,31 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun logout(){
+        var belumSync = 0
+        for (t in ambilData("spPemasukan")){
+            if (!t.sync){
+                belumSync++
+            }
+        }
+        for (t in ambilData("spPengeluaran")){
+            if (!t.sync){
+                belumSync++
+            }
+        }
+
+        var pesan = "Apakah Benar ingin logout ?"
+        if (belumSync > 0) {
+            pesan = "Ada $belumSync data yang belum di-sync dan akan hilang. Tetap logout ?"
+        }
+
         AlertDialog.Builder(this)
             .setTitle("Konfirmasi Log Out")
-            .setMessage("Apakah benar ingin logout?")
+            .setMessage(pesan)
             .setPositiveButton("Logout") {_, _ ->
                 sp.edit {
                     remove("spLogin")
+                    remove("spPemasukan")
+                    remove("spPengeluaran")
                 }
                 val intent = Intent(this, LoginActivity::class.java)
                 startActivity(intent)
