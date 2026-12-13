@@ -39,6 +39,13 @@ class adapterTransaksi(private val listTransaksi: ArrayList<dcTransaksi>) : Recy
             holder.binding.tvJumlah.text = "+ Rp ${transaksi.jumlah}"
         }
 
+        if (transaksi.sync){
+            holder.binding.tvStatus.text = "✓ Sudah Sync"
+        }
+        else {
+            holder.binding.tvStatus.text = "• Belum Sync"
+        }
+
         holder.binding.btnHapus.setOnClickListener {
             val pos = holder.bindingAdapterPosition
             if (pos != RecyclerView.NO_POSITION && ::onItemClickCallBack.isInitialized) {

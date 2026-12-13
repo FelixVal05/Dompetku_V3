@@ -27,6 +27,7 @@ class CatatActivity : AppCompatActivity() {
     private var _arKategori = ArrayList<dcKategori>()
     private var listKategori = ArrayList<String>()
     private var posisiEdit = -1
+    private var username = ""
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -49,6 +50,8 @@ class CatatActivity : AppCompatActivity() {
         binding.tvJudulCatat.text = "Catat $jenis"
 
         sp = getSharedPreferences("data_sp",MODE_PRIVATE)
+        username = sp.getString("spLogin","").toString()
+
         val gson = Gson()
         val isiSP = sp.getString("spKategori",null)
         val type = object : TypeToken<ArrayList<dcKategori>>() {}.type
@@ -101,13 +104,16 @@ class CatatActivity : AppCompatActivity() {
             }
             else {
                 val kategori = binding.spKategori.selectedItem.toString()
-                val trans = dcTransaksi(tanggal, kategori, jumlah.toInt(), keterangan, jenis)
 
                 if (posisiEdit == -1) {
+                    val idBaru = System.currentTimeMillis().toString()
+                    val trans = dcTransaksi(tanggal, kategori, jumlah.toInt(), keterangan, jenis, idBaru, username, false)
                     _arTransaksi.add(trans)
                     Toast.makeText(this, "$jenis berhasil dicatat", Toast.LENGTH_SHORT).show()
                 }
                 else {
+                    val idLama = _arTransaksi[posisiEdit].id
+                    val trans = dcTransaksi(tanggal, kategori, jumlah.toInt(), keterangan, jenis, idLama, username, false)
                     _arTransaksi[posisiEdit] = trans
                     Toast.makeText(this, "$jenis berhasil diupdate", Toast.LENGTH_SHORT).show()
                 }
