@@ -1,12 +1,14 @@
 package FelixVal05.dompetku_v3
 
 import FelixVal05.dompetku_v3.databinding.ActivityMainBinding
+import android.app.AlertDialog
 import android.content.Intent
 import android.content.SharedPreferences
 import android.os.Bundle
 import android.util.Log
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.edit
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.google.firebase.Firebase
@@ -33,6 +35,9 @@ class MainActivity : AppCompatActivity() {
         }
 
         sp = getSharedPreferences("data_sp", MODE_PRIVATE)
+
+        val username = sp.getString("spLogin","")
+        binding.tvUser.text = "Halo, $username"
 
         binding.btnKategori.setOnClickListener {
             val intent = Intent(this, KategoriActivity::class.java)
@@ -61,17 +66,9 @@ class MainActivity : AppCompatActivity() {
             startActivity(intent)
         }
 
-        val db = Firebase.firestore
-        db.collection("tbTes")
-            .document("tes1")
-            .set(dcKategori("Tes","Pemasukan"))
-            .addOnSuccessListener {
-                Log.d("Firebase", "Berhasil kirim ke Firestore")
-            }
-            .addOnFailureListener {
-                Log.d("Firebase", "Gagal: " + it.message.toString())
-            }
-
+        binding.btnLogout.setOnClickListener {
+            logout()
+        }
     }
 
     override fun onResume() {
@@ -109,5 +106,21 @@ class MainActivity : AppCompatActivity() {
         binding.tvTotalPemasukan.text = "Total Pemasukan : Rp $totalPemasukan"
         binding.tvTotalPengeluaran.text = "Total Pengeluaran : Rp $totalPengeluaran"
         binding.tvSaldo.text = "Saldo : Rp $saldo"
+    }
+
+    private fun logout(){
+        AlertDialog.Builder(this)
+            .setTitle("Konfirmasi Log Out")
+            .setMessage("Apakah benar ingin logout?")
+            .setPositiveButton("Logout") {_, _ ->
+                sp.edit {
+                    remove("spLogin")
+                }
+                val intent = Intent(this, LoginActivity::class.java)
+                startActivity(intent)
+                finish()
+            }
+            .setNegativeButton("Batal",null)
+            .show()
     }
 }
