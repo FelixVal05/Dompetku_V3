@@ -19,6 +19,7 @@ import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.firestore
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
+import java.sql.Array
 
 class TransaksiActivity : AppCompatActivity() {
     private lateinit var binding: ActivityTransaksiBinding
@@ -106,6 +107,20 @@ class TransaksiActivity : AppCompatActivity() {
             _arTampil.addAll(_arPengeluaran)
         }
 
+        if (!binding.rbStatusSemua.isChecked){
+            val hasilStatus = ArrayList<dcTransaksi>()
+            for (t in _arTampil){
+                if (binding.rbSudahSync.isChecked && t.sync){
+                    hasilStatus.add(t)
+                }
+                else if (binding.rbBelumSync.isChecked && !t.sync){
+                    hasilStatus.add(t)
+                }
+            }
+            _arTampil.clear()
+            _arTampil.addAll(hasilStatus)
+        }
+
         val cari = binding.etCari.text.toString().lowercase()
         if (cari.isNotEmpty()){
             val hasilCari = ArrayList<dcTransaksi>()
@@ -123,6 +138,8 @@ class TransaksiActivity : AppCompatActivity() {
             2 -> _arTampil.sortByDescending { it.jumlah }
             3 -> _arTampil.sortBy { it.jumlah }
         }
+
+
 
         var belumSync = 0
         for (t in _arPemasukan){

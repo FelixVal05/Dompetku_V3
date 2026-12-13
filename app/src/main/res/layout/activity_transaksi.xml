@@ -98,6 +98,45 @@
 
         </RadioGroup>
 
+        <RadioGroup
+            android:id="@+id/rgStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="8dp">
+
+            <RadioButton
+                android:id="@+id/rbStatusSemua"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Semua"
+                android:textColor="#FFFFFF"
+                android:checked="true"
+                app:buttonTint="@color/orange">
+            </RadioButton>
+
+            <RadioButton
+                android:id="@+id/rbSudahSync"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Sudah Sync"
+                android:textColor="#FFFFFF"
+                app:buttonTint="@color/orange">
+            </RadioButton>
+
+            <RadioButton
+                android:id="@+id/rbBelumSync"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Belum Sync"
+                android:textColor="#FFFFFF"
+                app:buttonTint="@color/orange">
+            </RadioButton>
+        </RadioGroup>
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
